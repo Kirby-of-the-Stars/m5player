@@ -46,3 +46,4 @@ jobs:
           releaseBody: 'M5Player - 视频播放器'
           releaseDraft: true
           prerelease: false
+          createUpdaterArtifacts: false
