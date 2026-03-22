@@ -271,11 +271,28 @@ function VideoArea({ playerState, setPlayerState, videoRef: externalVideoRef }: 
   // 跳转播放位置
   useEffect(() => {
     const video = videoRefLocal.current;
+    const bgVideo = bgVideoRef.current;
     if (!video || !playerState.videoPath) return;
     if (Math.abs(video.currentTime - playerState.currentTime) > 1) {
       video.currentTime = playerState.currentTime;
     }
+    // 同时同步背景视频的播放位置
+    if (bgVideo && Math.abs(bgVideo.currentTime - playerState.currentTime) > 1) {
+      bgVideo.currentTime = playerState.currentTime;
+    }
   }, [playerState.currentTime, playerState.videoPath]);
+
+  // 画中画模式切换时同步背景视频
+  useEffect(() => {
+    const bgVideo = bgVideoRef.current;
+    const video = videoRefLocal.current;
+    if (!bgVideo || !video || !playerState.videoPath) return;
+
+    // 从画中画返回时，强制同步背景视频
+    if (!playerState.isPiP && video.currentTime > 0) {
+      bgVideo.currentTime = video.currentTime;
+    }
+  }, [playerState.isPiP, playerState.videoPath]);
 
   // 字幕处理
   useEffect(() => {
