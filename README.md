@@ -1,6 +1,10 @@
 # M5Player
 
 一个基于 Rust + Tauri + React 开发的现代视频播放器。
+## 界面
+<div align="center">
+  <img width="600" src="screen/preview.png" alt="用户界面预览"/>
+</div>
 
 ## 特性
 
